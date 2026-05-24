@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz HTML & PHP — Petualangan Kode</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Nunito:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ══ AMBIENT BACKGROUND ══ -->
+  <div class="world-bg" aria-hidden="true">
+    <div class="sky-layer"></div>
+    <div class="aurora-layer"></div>
+    <div class="cloud-layer">
+      <div class="cloud c1"></div>
+      <div class="cloud c2"></div>
+      <div class="cloud c3"></div>
+      <div class="cloud c4"></div>
+      <div class="cloud c5"></div>
+    </div>
+    <div class="particles-layer" id="bgParticles"></div>
+    <div class="ground-layer"></div>
+  </div>
+
+  <!-- ══ MUSIC PLAYER ══ -->
+  <div class="music-player" id="musicPlayer" title="Toggle musik">
+    <button class="music-btn" id="musicBtn" aria-label="Toggle musik ambience">
+      <span class="music-icon on" id="musicIconOn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V5l12-2v13"/>
+          <circle cx="6" cy="18" r="3"/>
+          <circle cx="18" cy="16" r="3"/>
+        </svg>
+      </span>
+      <span class="music-icon off hidden" id="musicIconOff">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="1" y1="1" x2="23" y2="23"/>
+          <path d="M9 4.27l3-1.27v9M9 18V10.73M21 16v.17a2 2 0 0 1-2 2.83 2 2 0 0 1-1.83-1.17M5.17 5.17A3 3 0 0 0 3 8v10a2 2 0 0 0 2 2 2 2 0 0 0 2-2v-7"/>
+        </svg>
+      </span>
+      <span class="music-waves" id="musicWaves">
+        <span></span><span></span><span></span>
+      </span>
+    </button>
+    <span class="music-label"></span>
+  </div>
+
+  <!-- ══════════ WELCOME SCREEN ══════════ -->
+  <div class="screen active" id="screenWelcome">
+    <div class="welcome-scene">
+
+      <!-- Floating illustration -->
+      <div class="welcome-illustration" aria-hidden="true">
+        <div class="illus-book">
+          <svg viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="15" width="45" height="60" rx="4" fill="#fef5e4" stroke="#c8a882" stroke-width="1.5"/>
+            <rect x="55" y="15" width="45" height="60" rx="4" fill="#f0ede4" stroke="#c8a882" stroke-width="1.5"/>
+            <path d="M55 15v60" stroke="#c8a882" stroke-width="2"/>
+            <path d="M20 30h25M20 38h25M20 46h18M20 54h22M20 62h20" stroke="#b8a090" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M65 30h25M65 38h22M65 46h25M65 54h18M65 62h24" stroke="#b8a090" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="82" cy="52" r="14" fill="#4a7c59" opacity="0.9"/>
+            <path d="M76 52l4 4 7-7" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M30 10 Q55 2 80 10" stroke="#c8a882" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="illus-leaf leaf1">🍃</div>
+        <div class="illus-leaf leaf2">✦</div>
+        <div class="illus-leaf leaf3">🌿</div>
+        <div class="illus-sparkle sp1">✦</div>
+        <div class="illus-sparkle sp2">✧</div>
+        <div class="illus-sparkle sp3">✦</div>
+      </div>
+
+      <!-- Main card -->
+      <div class="welcome-card glass-card">
+
+        <div class="welcome-badge">
+          <span class="badge-glow"></span>
+          <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="3" fill="#4a7c59"/></svg>
+          Petualangan Kode
+        </div>
+
+        <h1 class="welcome-title">
+          <span class="title-line1"></span>
+          <span class="title-line2">HTML & PHP</span>
+        </h1>
+
+        <p class="welcome-desc">
+          Uji pemahamanmu tentang fondasi web dalam suasana tenang dan menyenangkan.
+        </p>
+
+        <div class="welcome-stats">
+          <div class="stat-pill">
+            <span class="stat-icon">📖</span>
+            <div class="stat-info">
+              <span class="stat-num">20</span>
+              <span class="stat-label">Tantangan</span>
+            </div>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-icon">⏱</span>
+            <div class="stat-info">
+              <span class="stat-num">30</span>
+              <span class="stat-label">Menit</span>
+            </div>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-icon">🌿</span>
+            <div class="stat-info">
+              <span class="stat-num">5</span>
+              <span class="stat-label">Pilihan</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Name Input -->
+        <div class="name-section">
+          <label class="name-label" for="inputName">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            Nama Penjelajah
+          </label>
+          <div class="name-input-wrap">
+            <input
+              type="text"
+              id="inputName"
+              class="name-input"
+              placeholder="Tulis namamu di sini…"
+              maxlength="40"
+              autocomplete="off"
+            />
+            <div class="input-shimmer"></div>
+          </div>
+          <div class="name-error hidden" id="nameError">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Nama tidak boleh kosong untuk memulai petualangan.
+          </div>
+        </div>
+
+        <!-- Info rows -->
+        <div class="welcome-hints">
+          <div class="hint-row">
+            <span class="hint-dot"></span>
+            Waktu 30 menit dimulai saat kamu melangkah
+          </div>
+          <div class="hint-row">
+            <span class="hint-dot"></span>
+            Jelajahi soal sesukamu, kembali dan maju
+          </div>
+          <div class="hint-row">
+            <span class="hint-dot"></span>
+            Evaluasi perjalananmu di akhir tujuan
+          </div>
+        </div>
+
+        <button class="btn-start" id="btnStart">
+          <span class="btn-inner">
+            <span>Mulai Perjalanan</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
+          <span class="btn-shimmer"></span>
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ QUIZ SCREEN ══════════ -->
+  <div class="screen" id="screenQuiz">
+    <div class="quiz-layout">
+
+      <!-- Topbar -->
+      <header class="quiz-topbar glass-bar">
+        <div class="topbar-brand">
+          <div class="brand-mark"></div>
+          <span>Jurnal Quiz</span>
+        </div>
+
+        <div class="topbar-center">
+          <div class="q-counter">
+            Soal <strong id="currentQ">1</strong> / <strong id="totalQ">20</strong>
+          </div>
+          <div class="user-greeting" id="userGreeting">Halo, Penjelajah!</div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="timer-wrap" id="timerWrap">
+            <svg class="timer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+            <span id="timerDisplay">30:00</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Progress track -->
+      <div class="progress-track">
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressFill"></div>
+          <div class="progress-glow" id="progressGlow"></div>
+        </div>
+        <div class="progress-bubbles" id="progressBubbles"></div>
+      </div>
+
+      <!-- Question area -->
+      <main class="question-area">
+        <div class="question-card glass-card" id="questionCard">
+          <div class="qcard-header">
+            <div class="question-tag" id="questionTag">HTML</div>
+            <div class="qcard-num">
+              <span id="currentQ2">1</span>
+            </div>
+          </div>
+          <h2 class="question-text" id="questionText"></h2>
+          <div class="options-grid" id="optionsGrid"></div>
+        </div>
+      </main>
+
+      <!-- Navigation -->
+      <nav class="quiz-nav">
+        <button class="btn-nav btn-prev" id="btnPrev" aria-label="Soal sebelumnya">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+          <span>Kembali</span>
+        </button>
+
+        <button class="btn-finish" id="btnFinish">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+          <span>Selesai</span>
+        </button>
+
+        <button class="btn-nav btn-next" id="btnNext" aria-label="Soal berikutnya">
+          <span>Lanjut</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </nav>
+
+    </div>
+  </div>
+
+  <!-- ══════════ RESULT SCREEN ══════════ -->
+  <div class="screen" id="screenResult">
+    <div class="result-scene">
+      <div class="result-card glass-card">
+
+        <!-- Confetti container -->
+        <div class="confetti-wrap" id="confettiWrap" aria-hidden="true"></div>
+
+        <!-- Header -->
+        <div class="result-header">
+          <div class="result-trophy-wrap" id="resultTrophy">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M40 10l8 16 18 3-13 13 3 18-16-8-16 8 3-18L14 29l18-3 8-16z" fill="#e8c06a" stroke="#c89a3a" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M40 57v12M30 69h20" stroke="#8b6048" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <div class="trophy-glow"></div>
+          </div>
+          <div class="result-user-name" id="resultUserName"></div>
+          <div class="result-grade" id="resultGrade">Luar Biasa!</div>
+          <div class="result-subtitle">Perjalanan Selesai</div>
+        </div>
+
+        <!-- Score ring -->
+        <div class="score-circle-wrap">
+          <div class="score-circle">
+            <svg class="score-ring" viewBox="0 0 120 120">
+              <defs>
+                <linearGradient id="scoreGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#4a7c59"/>
+                  <stop offset="100%" stop-color="#6aadd5"/>
+                </linearGradient>
+              </defs>
+              <circle class="ring-bg" cx="60" cy="60" r="52"/>
+              <circle class="ring-fill" id="scoreRing" cx="60" cy="60" r="52"/>
+            </svg>
+            <div class="score-inner">
+              <span class="score-number" id="scoreNumber">0</span>
+              <span class="score-unit">Poin</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="result-stats">
+          <div class="rstat correct">
+            <div class="rstat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+            </div>
+            <span class="rstat-num" id="correctCount">0</span>
+            <span class="rstat-label">Tepat</span>
+          </div>
+          <div class="rstat wrong">
+            <div class="rstat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </div>
+            <span class="rstat-num" id="wrongCount">0</span>
+            <span class="rstat-label">Keliru</span>
+          </div>
+          <div class="rstat skipped">
+            <div class="rstat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+            </div>
+            <span class="rstat-num" id="skippedCount">0</span>
+            <span class="rstat-label">Terlewat</span>
+          </div>
+        </div>
+
+        <div class="result-message" id="resultMessage"></div>
+
+        <button class="btn-retry" id="btnRetry">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          <span>Ulangi Perjalanan</span>
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ FINISH POPUP ══════════ -->
+  <div class="popup-overlay hidden" id="popupFinish" role="dialog" aria-modal="true">
+    <div class="popup-card glass-card">
+      <div class="popup-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+      </div>
+      <h3 class="popup-title">Akhiri Petualangan?</h3>
+      <p class="popup-desc">Pastikan kamu telah meninjau semua jawaban di jurnalmu.</p>
+
+      <div class="popup-warning hidden" id="finishUnanswered">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Masih ada <b id="unansweredCount">0</b> soal belum dijawab.
+      </div>
+
+      <div class="popup-actions">
+        <button class="popup-cancel" id="btnPopupCancel">Kembali</button>
+        <button class="popup-confirm" id="btnPopupConfirm">Ya, Selesai</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
